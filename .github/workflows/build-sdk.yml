@@ -1,6 +1,7 @@
 name: Build Discord SDK bundle
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - 'untitled-vtt/discord-entry.js'
@@ -12,17 +13,18 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: untitled-vtt
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm install
-      - run: npm run build
-      - run: |
+      - name: Install and build
+        working-directory: untitled-vtt
+        run: |
+          npm install
+          npm run build
+      - name: Commit bundle
+        run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
           git add untitled-vtt/discord-sdk.js
