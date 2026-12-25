@@ -1,0 +1,13 @@
+{
+  "name": "untitled-vtt",
+  "private": true,
+  "scripts": {
+    "build": "esbuild discord-entry.js --bundle --format=esm --outfile=discord-sdk.js"
+  },
+  "dependencies": {
+    "@discord/embedded-app-sdk": "2.5.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0"
+  }
+}
